@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="description" content="SAFE FRAME v2 — check a vertical video before export: what the YouTube Shorts, Instagram Reels and TikTok interfaces cover, whether the caption fits at 1080 × 1920, and whether the first three seconds have dead air, a frozen opening or a broken loop. All of it decoded on the phone, nothing uploaded.">
+<meta name="apple-mobile-web-app-title" content="SAFE FRAME">
+<title>SAFE FRAME — Shorts · Reels · TikTok pre-flight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="head">
+  <div class="mark"><span class="mark__glyph" aria-hidden="true">◤</span>SAFE<span class="mark__thin">FRAME</span><span class="mark__ver">v2</span></div>
+  <p class="head__tag">3-platform pre-flight</p>
+</header>
+
+<main class="wrap">
+
+  <div class="dock">
+
+    <div class="pfmt" id="pfmt" role="group" aria-label="Platform interface">
+      <button class="pfmt__b" type="button" data-platform="shorts" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 8.0 16.2 12 10 16Z" fill="#0a0a0b"/></svg><span>Shorts</span>
+      </button>
+      <button class="pfmt__b" type="button" data-platform="reels" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.5" fill="currentColor"/></svg><span>Reels</span>
+      </button>
+      <button class="pfmt__b" type="button" data-platform="tiktok" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 3h2.4c.2 1.7 1.2 3 2.9 3.3v2.5c-1.2 0-2.3-.4-3.2-1v6.4a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v2.6a2.9 2.9 0 1 0 2 2.8V3Z" fill="currentColor"/></svg><span>TikTok</span>
+      </button>
+      <button class="pfmt__b" type="button" data-platform="all" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.6" cy="9" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="15.4" cy="15" r="4.3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><span>All 3</span>
+      </button>
+    </div>
+
+    <section class="stage" id="stage" aria-label="Frame preview">
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+      <div class="phone" id="phone">
+        <div class="frame" id="frame" data-platform="shorts">
+          <div class="media" id="media"></div>
+
+          <!-- YouTube Shorts -->
+          <div class="mock mock--shorts" id="mockShorts" aria-hidden="true">
+            <div class="mock__top">
+              <svg class="mock__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>
+              <div class="mock__topRight">
+                <svg class="mock__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <svg class="mock__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg>
+                <svg class="mock__ico" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+              </div>
+            </div>
+            <div class="mock__rail">
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.5 10.5v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h2.5Zm0 0 4.4-7.2a1.9 1.9 0 0 1 3 2.2L12.6 9.5h4.9a1.9 1.9 0 0 1 1.9 2.2l-1.1 6.2a2 2 0 0 1-2 1.6H6.5"/></svg><span>1.2K</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" transform="rotate(180 12 12)"><path d="M6.5 10.5v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h2.5Zm0 0 4.4-7.2a1.9 1.9 0 0 1 3 2.2L12.6 9.5h4.9a1.9 1.9 0 0 1 1.9 2.2l-1.1 6.2a2 2 0 0 1-2 1.6H6.5"/></svg></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10l-6 4.3V5.5Z"/></svg><span>84</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.6 11.6 20.6 4l-6.4 16.4-2.6-6.9-8-1.9Z"/></svg><span>Share</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M19.6 12a7.6 7.6 0 1 1-2.2-5.4"/><path d="M19.8 4.2v5h-5"/></svg><span>Remix</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="2"/><path d="M12 3.6v4M12 16.4v4"/></svg></div>
+            </div>
+            <div class="mock__bot">
+              <div class="mock__chan"><i class="mock__avatar"></i><span class="mock__name">@yourchannel</span><span class="mock__pill">Subscribe</span></div>
+              <div class="mock__title">Your title sits here, and it can run to two lines before the feed cuts it.</div>
+              <div class="mock__sound">♪ original sound — yourchannel</div>
+            </div>
+          </div>
+
+          <!-- Instagram Reels -->
+          <div class="mock mock--reels" id="mockReels" aria-hidden="true">
+            <div class="mock__top">
+              <span class="mock__word">Reels</span>
+              <svg class="mock__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.2"/><path d="M8.5 6.5 10 4h4l1.5 2.5"/></svg>
+            </div>
+            <div class="mock__rail">
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.4-4.6-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.4 12 20 12 20Z"/></svg><span>2.4K</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10l-6 4.3V5.5Z"/></svg><span>91</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.6 11.6 20.6 4l-6.4 16.4-2.6-6.9-8-1.9Z"/></svg></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.2L6 20V4Z"/></svg></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></div>
+            </div>
+            <div class="mock__bot">
+              <div class="mock__chan"><i class="mock__avatar mock__avatar--ring"></i><span class="mock__name">@yourhandle</span><span class="mock__pill mock__pill--thin">Follow</span></div>
+              <div class="mock__title">Your caption line sits here, and it wraps to two lines above the audio row.</div>
+              <div class="mock__sound">♪ original audio · yourhandle</div>
+            </div>
+          </div>
+
+          <!-- TikTok -->
+          <div class="mock mock--tiktok" id="mockTiktok" aria-hidden="true">
+            <div class="mock__top mock__top--mid">
+              <span class="mock__tab mock__tab--off">Following</span>
+              <span class="mock__tab">For You</span>
+              <svg class="mock__ico mock__ico--abs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+            </div>
+            <div class="mock__rail">
+              <div class="mock__act mock__act--ava"><i class="mock__avatar"></i><b>+</b></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20s-7.4-4.6-7.4-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.4 3C19.4 15.4 12 20 12 20Z"/></svg><span>18.2K</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 5.5h16v10.2H10l-6 4.3V5.5Z"/></svg><span>342</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4.2L6 20V4Z"/></svg><span>1.1K</span></div>
+              <div class="mock__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.6 11.6 20.6 4l-6.4 16.4-2.6-6.9-8-1.9Z"/></svg></div>
+              <div class="mock__act mock__act--disc"><i class="mock__disc"></i></div>
+            </div>
+            <div class="mock__bot">
+              <div class="mock__name">@yourhandle · 2h</div>
+              <div class="mock__title">Your caption sits here with three hashtags and still fits.</div>
+              <div class="mock__sound">♪ original sound — yourhandle</div>
+              <div class="mock__cta">Shop now</div>
+            </div>
+          </div>
+
+          <div class="zones" id="zones" aria-hidden="true">
+            <div class="band band--top"><span class="band__tag" id="tagTop">UI 12%</span></div>
+            <div class="band band--rail"><span class="band__tag" id="tagRail">16%</span></div>
+            <div class="band band--bottom"><span class="band__tag" id="tagBot">UI 24%</span></div>
+            <div class="safebox" id="safebox"><b></b><b></b><b></b><b></b></div>
+            <div class="edges" id="edges"></div>
+          </div>
+
+          <div class="thirds" id="thirds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+          <div class="cap" id="cap">
+            <div class="cap__inner" id="capInner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="transport" id="transport" hidden>
+      <button class="transport__play" id="playBtn" type="button" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5Z" fill="currentColor"/></svg>
+      </button>
+      <label class="sr" for="scrub">Scrub the clip</label>
+      <input type="range" id="scrub" min="0" max="3000" step="10" value="0" aria-label="Scrub the clip">
+      <span class="transport__t" id="clock">0.00 s</span>
+      <span class="transport__d" id="durLabel">3.00 s</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Checks">
+      <button class="tab" id="tab-frame" role="tab" aria-selected="true" aria-controls="panel-frame">Frame</button>
+      <button class="tab" id="tab-caption" role="tab" aria-selected="false" aria-controls="panel-caption" tabindex="-1">Caption</button>
+      <button class="tab" id="tab-motion" role="tab" aria-selected="false" aria-controls="panel-motion" tabindex="-1">3 sec</button>
+      <button class="tab" id="tab-hook" role="tab" aria-selected="false" aria-controls="panel-hook" tabindex="-1">Hook</button>
+    </nav>
+  </div>
+
+  <div class="board">
+
+    <!-- ---------------------------------------------------------- FRAME -->
+    <section class="panel" id="panel-frame" role="tabpanel" aria-labelledby="tab-frame" tabindex="0">
+
+      <div class="card">
+        <div class="card__head"><h2>Source</h2><span class="idx">01</span></div>
+        <p class="lede">Load the export itself — a vertical MP4 or MOV plays right here in the frame — or a screenshot. Nothing leaves this screen.</p>
+        <div class="row">
+          <label class="btn btn--solid" for="uploadVideo">Choose video</label>
+          <input class="sr" id="uploadVideo" type="file" accept="video/mp4,video/quicktime,video/*,audio/mp4,audio/mpeg,audio/wav">
+          <label class="btn btn--ghost" for="upload">Choose image</label>
+          <input class="sr" id="upload" type="file" accept="image/*">
+          <button class="btn btn--ghost" id="resetBtn" type="button" hidden>Back to samples</button>
+        </div>
+        <p class="meterrow"><span id="srcName">sample · speaker</span><span id="imgSize">1080 × 1920</span></p>
+        <div class="chips" id="presets" role="group" aria-label="Sample frames">
+          <button class="chip" type="button" data-preset="speaker" aria-pressed="true">Sample · speaker</button>
+          <button class="chip" type="button" data-preset="product" aria-pressed="false">Sample · product</button>
+          <button class="chip" type="button" data-preset="edge" aria-pressed="false">Sample · text at the edge</button>
+          <button class="chip" type="button" data-demo="1">Demo clip · 3 s</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Where each interface sits</h2><span class="idx">02</span></div>
+        <p class="lede">One 1080 × 1920 export, three overlays. Tap a row to load it over your frame; “All 3” keeps only the area that survives every one of them.</p>
+        <div class="ztable" id="zoneTable" role="group" aria-label="Safe areas by platform"></div>
+        <p class="meterrow"><span>top · bottom · right rail</span><span>1080 × 1920</span></p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>What the interface covers</h2><span class="idx">03</span></div>
+        <ul class="legend">
+          <li><b class="dot dot--top"></b><span id="lgTop">Top 12% · 230 px</span><em id="lgTopNote">Search, camera, menu. Nothing readable goes here.</em></li>
+          <li><b class="dot dot--bot"></b><span id="lgBot">Bottom 24% · 461 px</span><em id="lgBotNote">Channel, Subscribe, title, sound.</em></li>
+          <li><b class="dot dot--rail"></b><span id="lgRail">Right 16% · 173 px</span><em id="lgRailNote">Like, comment, share — the middle of the height.</em></li>
+          <li><b class="dot dot--safe"></b><span id="lgSafe">Safe box · 864 × 1229 px</span><em>What survives on every screen size and every device.</em></li>
+        </ul>
+        <p class="verdict" id="capStatus">Caption block: nothing typed yet.</p>
+        <div class="toggles">
+          <label class="switch"><input type="checkbox" id="tglZones" checked><span class="switch__track"></span><span class="switch__label">Blocked zones</span></label>
+          <label class="switch"><input type="checkbox" id="tglUi" checked><span class="switch__track"></span><span class="switch__label">Platform UI</span></label>
+          <label class="switch"><input type="checkbox" id="tglSafe" checked><span class="switch__track"></span><span class="switch__label">Safe box</span></label>
+          <label class="switch"><input type="checkbox" id="tglThirds"><span class="switch__track"></span><span class="switch__label">Thirds</span></label>
+        </div>
+      </div>
+
+      <details class="card card--quiet">
+        <summary>Adjust the zones for your device</summary>
+        <p>Every phone crops and overlays differently, and the apps move their buttons. Nudge these three numbers until the overlay matches what you see in the app — they are kept per platform.</p>
+        <label class="ranger"><span>Top interface<b id="zTopVal">12%</b></span><input type="range" id="zTop" min="6" max="20" step="1" value="12"></label>
+        <label class="ranger"><span>Bottom interface<b id="zBotVal">24%</b></span><input type="range" id="zBot" min="14" max="34" step="1" value="24"></label>
+        <label class="ranger"><span>Right action rail<b id="zRailVal">16%</b></span><input type="range" id="zRail" min="8" max="26" step="1" value="16"></label>
+        <p class="hint" id="zHint" hidden>“All 3” is the strictest of the three, so it has no numbers of its own — set each platform, then come back.</p>
+      </details>
+
+      <div class="card">
+        <div class="card__head"><h2>Under the caption</h2><span class="idx">04</span></div>
+        <p class="lede">Measured from the pixels in the band your caption sits in, not from the whole frame.</p>
+        <div class="stat-grid">
+          <div><span>Brightness</span><b id="statLum">—</b></div>
+          <div><span>Variation</span><b id="statSd">—</b></div>
+          <div><span>Detail</span><b id="statEdge">—</b></div>
+        </div>
+        <p class="verdict" id="bgVerdict">Load a frame to measure the band.</p>
+      </div>
+
+      <div class="row row--end"><button class="btn btn--ghost" id="exportBtn" type="button">Save frame card (PNG)</button></div>
+    </section>
+
+    <!-- -------------------------------------------------------- CAPTION -->
+    <section class="panel" id="panel-caption" role="tabpanel" aria-labelledby="tab-caption" tabindex="0" hidden>
+
+      <div class="card">
+        <div class="card__head"><h2>The line</h2><span class="idx">01</span></div>
+        <label class="sr" for="capText">Caption text</label>
+        <textarea id="capText" rows="2" maxlength="240" placeholder="Forty Shorts. Not one passed 200 views." spellcheck="false"></textarea>
+        <div class="meterrow"><span id="capCount">0 chars</span><span id="capRoom">fits about 24 per line</span></div>
+        <div class="chips">
+          <button class="chip" type="button" data-sample="fit">Load a fitting example</button>
+          <button class="chip" type="button" data-sample="over">Load an overflow</button>
+          <button class="chip" type="button" data-sample="clear">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Type</h2><span class="idx">02</span></div>
+        <label class="ranger"><span>Size at 1080 wide<b id="sizeVal">64 px</b></span><input type="range" id="size" min="40" max="96" step="2" value="64"></label>
+        <label class="ranger"><span>Field width<b id="widthVal">80%</b></span><input type="range" id="field" min="60" max="88" step="1" value="80"></label>
+        <div class="seg" id="scrimSeg" role="group" aria-label="Caption background">
+          <button type="button" data-scrim="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-scrim="on" aria-pressed="false">Scrim on</button>
+          <button type="button" data-scrim="off" aria-pressed="false">Off</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Platform fit</h2><span class="idx">03</span></div>
+        <p class="lede">The same block, measured against each interface — where the action rail starts, and whether the glyphs run under it.</p>
+        <ul class="fit" id="fitList"></ul>
+        <p class="verdict" id="fitVerdict">Type a caption to compare the three.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Measured</h2><span class="idx">04</span></div>
+        <div class="readout">
+          <div class="readout__big"><b id="lineCount">0</b><span>lines</span></div>
+          <div class="readout__list">
+            <div><span>Widest line</span><b id="widest">—</b></div>
+            <div><span>Chars per line</span><b id="cpl">—</b></div>
+            <div><span>Block height</span><b id="blockH">—</b></div>
+          </div>
+        </div>
+        <p class="verdict" id="capVerdict">Type a caption to measure it.</p>
+        <div class="lines" id="lineList"></div>
+        <button class="btn btn--full" id="fitBtn" type="button" style="margin-top:12px">Smallest size that fits 2 lines</button>
+      </div>
+
+      <div class="card card--quiet">
+        <p class="lede" style="margin:0">Two lines is not a rule of the platform, it is the point where a viewer stops reading and starts watching. Three lines at 64 px is already 220 px of text — a quarter of the frame.</p>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- 3 SEC -->
+    <section class="panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" tabindex="0" hidden>
+
+      <div class="card">
+        <div class="card__head"><h2>The clip</h2><span class="idx">01</span></div>
+        <p class="lede">Drop the export. The picture is decoded here for motion, the audio track for silence — 100% on this device.</p>
+        <div class="row">
+          <label class="btn btn--solid" for="uploadVideo">Choose video</label>
+          <button class="btn btn--ghost" type="button" data-demo="1">Try the demo clip</button>
+        </div>
+        <p class="meterrow"><span id="clipName">no clip loaded</span><span id="clipMeta">—</span></p>
+      </div>
+
+      <div class="card card--lamp">
+        <div class="card__head"><h2>The first three seconds</h2><span class="idx">02</span></div>
+        <div class="lamps" id="lampsRow" aria-live="polite"></div>
+        <div class="strip" id="strip">
+          <div class="strip__bars" id="stripBars"></div>
+          <div class="strip__dead" id="stripDead"></div>
+          <div class="strip__marks" id="stripMarks"></div>
+          <div class="strip__head" id="stripHead"></div>
+        </div>
+        <div class="strip__scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3 s</span></div>
+        <div class="stat-grid stat-grid--four">
+          <div><span>Sound in</span><b id="statLead">—</b></div>
+          <div><span>Dead air 0–3 s</span><b id="statDead">—</b></div>
+          <div><span>First change</span><b id="statChange">—</b></div>
+          <div><span>Loop match</span><b id="statLoop">—</b></div>
+        </div>
+        <p class="verdict" id="soundVerdict">Load a clip, or the demo, to measure the head.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Sound</h2><span class="idx">03</span></div>
+        <div class="stat-grid">
+          <div><span>Peak</span><b id="statPeak">—</b></div>
+          <div><span>Level</span><b id="statLevel">—</b></div>
+          <div><span>Clips</span><b id="statClips">—</b></div>
+        </div>
+        <p class="verdict" id="levelVerdict">No audio measured yet.</p>
+        <p class="hint" id="audioHint">Silence is found from the clip's own noise floor: the first audible 30 ms window, then every gap of 0.35 s or more inside the first three seconds.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Cut &amp; loop</h2><span class="idx">04</span></div>
+        <div class="stat-grid stat-grid--four">
+          <div><span>Step 0–1 s</span><b id="statM1">—</b></div>
+          <div><span>Step after 1 s</span><b id="statM3">—</b></div>
+          <div><span>Cuts</span><b id="statCuts">—</b></div>
+          <div><span>Loop gap</span><b id="statGap">—</b></div>
+        </div>
+        <p class="verdict" id="motionVerdict">The frame ladder is sampled every few hundred milliseconds by drawing the video into a 24 × 42 grid.</p>
+        <p class="verdict" id="loopVerdict">The loop needs a last frame and a first.</p>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Fix list</h2><span class="idx">05</span></div>
+        <ul class="tips" id="fixes"></ul>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- HOOK -->
+    <section class="panel" id="panel-hook" role="tabpanel" aria-labelledby="tab-hook" tabindex="0" hidden>
+
+      <div class="card">
+        <div class="card__head"><h2>Title</h2><span class="idx">01</span></div>
+        <label class="sr" for="title">Title</label>
+        <textarea id="title" rows="2" maxlength="120" placeholder="I posted 40 Shorts and every one died at 200 views" spellcheck="false"></textarea>
+        <div class="twobar" id="twobar"><div class="twobar__fill" id="twobarFill"></div><span class="twobar__mark"><em>40</em></span></div>
+        <div class="meterrow"><span id="titleCount">0 chars</span><span id="titleNote">the feed shows the first 40</span></div>
+      </div>
+
+      <div class="card card--score">
+        <div class="score">
+          <div class="score__wrap">
+            <svg viewBox="0 0 120 120" class="dial" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="dial__bg"></circle>
+              <circle cx="60" cy="60" r="52" class="dial__fg" id="dial"></circle>
+            </svg>
+            <div class="score__val"><b id="scoreNum">0</b><span>/100</span></div>
+          </div>
+          <div class="score__txt">
+            <b id="bandName">200-view frame</b>
+            <span id="bandNote">Post this and you land where you already are.</span>
+          </div>
+        </div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+
+      <div class="card">
+        <div class="card__head"><h2>Fix list</h2><span class="idx">02</span></div>
+        <ul class="tips" id="tips"></ul>
+      </div>
+    </section>
+
+    <aside class="cta">
+      <img class="cta__art" src="cover.png" alt="The 200-View Problem — a three-gate diagnostic, thirty openings and a thirty-day sprint for faceless Shorts channels." width="960" height="540">
+      <div class="cta__body">
+        <p class="cta__kicker">The paid short-cut · 36 pages</p>
+        <p class="cta__line">A three-gate diagnostic, 30 openings, 12 script skeletons and a tracker that ranks your own hooks — the system this checker is the free half of.</p>
+        <div class="cta__row">
+          <a class="btn btn--buy" id="buyBtn" href="https://needfreeson.gumroad.com/l/200-view-problem" target="_blank" rel="noopener">Get the guide — $14</a>
+          <span class="cta__price"><s>$19</s> launch price</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <p><b>Nothing is uploaded.</b> Video, audio and frames are read in this page and never leave it.</p>
+  <p>Views are decided by viewers. This scores the frame, not the algorithm.</p>
+  <p><b>SAFE FRAME</b> · v2 · 1080 × 1920 · Shorts / Reels / TikTok</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
